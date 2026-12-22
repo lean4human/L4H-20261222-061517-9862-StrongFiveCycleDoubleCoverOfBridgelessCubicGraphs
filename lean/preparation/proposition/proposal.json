@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a bridgeless cubic graph $ G $",
+      "id": "graph",
+      "lean_fragment": "∀ (V E : Type) [Fintype V] [Fintype E]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a bridgeless cubic graph",
+      "id": "ends",
+      "lean_fragment": "(a b : E → V), (∀ e, a e ≠ b e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cubic graph",
+      "id": "degree",
+      "lean_fragment": "(∀ v, degree Finset.univ v = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "bridgeless",
+      "id": "bridge",
+      "lean_fragment": "(∀ e : E, ∀ U : Set V, (∀ d : E, d ≠ e → (a d ∈ U ↔ b d ∈ U)) →\n      (a e ∈ U ↔ b e ∈ U))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ 2 $-regular subgraph",
+      "id": "regular",
+      "lean_fragment": "∀ v, degree D v = 0 ∨ degree D v = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ C $ be a circuit",
+      "id": "circuit",
+      "lean_fragment": "C.Nonempty ∧ cycle C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a circuit",
+      "id": "connected",
+      "lean_fragment": "∀ U : Set V, (∀ e ∈ C, a e ∈ U ↔ b e ∈ U) →\n        ∀ e ∈ C, ∀ d ∈ C, (a e ∈ U ↔ a d ∈ U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $ C $ be a circuit",
+      "id": "given",
+      "lean_fragment": "∀ C, circuit C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a set of five cycles",
+      "id": "five",
+      "lean_fragment": "∃ D : Fin 5 → Finset E, (∀ i, cycle (D i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every edge of $ G $ is contained in exactly two of these cycles",
+      "id": "double",
+      "lean_fragment": "(∀ e, (Finset.univ.filter fun i => e ∈ D i).card = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ C $ is a subgraph of one of these five cycles",
+      "id": "contains",
+      "lean_fragment": "∃ i, C ⊆ D i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-daf01ab2bda11a4a7cdc4424339c757b90044599",
+  "reading": {
+    "en": {
+      "contribution": "This asks for both a bound on the number of cycles and a choice of one member containing a given circuit.",
+      "credit": "Arthur Hoffmann-Ostenhof posted this conjecture in 2010. Robert Šámal clarified in 2011 that the fifth cycle may be empty. The ordinary cycle double cover theorem provides neither the prescribed circuit condition nor a bound of five.",
+      "motivation": "Can one first select a connected circuit and still cover the graph twice with just five even subgraphs?",
+      "statement": "Let $C$ be a circuit in a finite bridgeless cubic graph $G$. Are there five cycles of $G$ such that each edge belongs to exactly two of them and one of the five contains all of $C$?",
+      "title": "Strong five-cycle double cover conjecture for cubic graphs"
+    },
+    "zh": {
+      "contribution": "问题要求同时控制圈的总数，并让给定回路的全部边落在同一个圈中。",
+      "credit": "Arthur Hoffmann-Ostenhof 于 2010 年发布这条猜想。Robert Šámal 在 2011 年说明第五个圈可以为空。普通圈双覆盖定理没有指定回路的要求，也没有给出五个圈的上限。",
+      "motivation": "先指定一条回路后，能否只用五个偶子图实现双覆盖，并让指定回路完整保留在其中一个子图里？",
+      "statement": "设 $C$ 是有限无桥三正则图 $G$ 中的一条回路。能否在 $G$ 中选出五个圈，使每条边恰好属于其中两个圈，并且其中一个圈包含 $C$ 的全部边？",
+      "title": "无桥三正则图的强五圈双覆盖猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-061517-9862-StrongFiveCycleDoubleCoverOfBridgelessCubicGraphs",
+  "review_scope": {
+    "boundary_cases": "Two parallel edges can form a circuit. The graph need not be connected. Cycles may be empty or disconnected. Cover membership counts indices. The designated circuit is nonempty.",
+    "correspondence": {
+      "conclusion": "A single indexed family of five cycles covers each edge twice. Some member contains every edge of the given circuit.",
+      "correspondence": "The bridge test says every partition separating the ends of an edge must be crossed by another edge. The circuit connectivity test uses the same partition criterion restricted to its edge set. The covering count uses the five indices, and the last inclusion applies to a single index.",
+      "definitions": "A cycle uses either zero or two incident edges at each vertex. A nonempty cycle is connected on its support when every vertex partition crossing none of its edges puts its incident vertices on one side.",
+      "hypotheses": "Parallel edges are allowed. A circuit is a nonempty connected 2-regular subgraph. A cycle here is a 2-regular subgraph that may be disconnected. The five cycles are indexed, with empty entries allowed. A bridge is an edge whose deletion separates its endpoints.",
+      "reviewer": "site-review-5IcPOW2RIAPsUBosCQCNysJ08iPMswTyI-FK96zGCm0",
+      "scope": "The standard convention permits padding by empty cycles, as in the 2011 discussion and Oum Section 9.2. Distinctness of the five entries is not required. A loop in a cubic graph would leave a single edge from its vertex to the rest of the graph, making that edge a bridge.",
+      "source_statement": "Let $C$ be a circuit in a finite bridgeless cubic graph $G$. Are there five cycles of $G$ such that each edge belongs to exactly two of them and one of the five contains all of $C$?"
+    },
+    "dependencies": "Finite types, edge subsets, cardinalities of filtered sets and partitions of vertices.",
+    "domains": "Finite undirected loopless cubic multigraphs. Edge labels distinguish parallel edges. Each circuit is given before a cover is chosen.",
+    "nonvacuity": "Two vertices with three parallel edges give a bridgeless cubic graph, and two of the three edges form a circuit.",
+    "preparer": "site-publication-daf01ab2bda11a4a7cdc4424339c757b90044599",
+    "reviewer": "site-review-5IcPOW2RIAPsUBosCQCNysJ08iPMswTyI-FK96zGCm0",
+    "source_sha256": "6cc52c60fec65a7ae1930372e7d9b91e026a151ab38700cfedc0439a1f3a0e84",
+    "target_digest": "55f033698f3e275984f3b83849d4e5858ff62a81936a4a81c61a0ed423adf5c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arthur Hoffmann-Ostenhof"
+    ],
+    "locator": "Strong 5-cycle double cover conjecture, Conjecture and first paragraph of the discussion",
+    "path": "README.md",
+    "prior_credit": "Arthur Hoffmann-Ostenhof posted this conjecture in 2010. Robert Šámal clarified in 2011 that the fifth cycle may be empty. The ordinary cycle double cover theorem provides neither the prescribed circuit condition nor a bound of five.",
+    "revision": "daf01ab2bda11a4a7cdc4424339c757b90044599",
+    "sha256": "6cc52c60fec65a7ae1930372e7d9b91e026a151ab38700cfedc0439a1f3a0e84"
+  },
+  "source_digest": "6cc52c60fec65a7ae1930372e7d9b91e026a151ab38700cfedc0439a1f3a0e84",
+  "sources": {
+    "README.md": {
+      "sha256": "6cc52c60fec65a7ae1930372e7d9b91e026a151ab38700cfedc0439a1f3a0e84"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Basic\nimport Mathlib.Data.Finset.Card\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V E : Type) [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]\n    (a b : E → V), (∀ e, a e ≠ b e) →\n    let degree := fun (D : Finset E) (v : V) =>\n      (D.filter fun e => a e = v ∨ b e = v).card\n    let cycle := fun D : Finset E => ∀ v, degree D v = 0 ∨ degree D v = 2\n    let circuit := fun C : Finset E =>\n      C.Nonempty ∧ cycle C ∧\n      ∀ U : Set V, (∀ e ∈ C, a e ∈ U ↔ b e ∈ U) →\n        ∀ e ∈ C, ∀ d ∈ C, (a e ∈ U ↔ a d ∈ U)\n    (∀ v, degree Finset.univ v = 3) →\n    (∀ e : E, ∀ U : Set V, (∀ d : E, d ≠ e → (a d ∈ U ↔ b d ∈ U)) →\n      (a e ∈ U ↔ b e ∈ U)) →\n    ∀ C, circuit C →\n      ∃ D : Fin 5 → Finset E, (∀ i, cycle (D i)) ∧\n        (∀ e, (Finset.univ.filter fun i => e ∈ D i).card = 2) ∧\n        ∃ i, C ⊆ D i\n",
+    "state": "preparing",
+    "target_digest": "55f033698f3e275984f3b83849d4e5858ff62a81936a4a81c61a0ed423adf5c4"
+  },
+  "target_id": "proposition"
+}
