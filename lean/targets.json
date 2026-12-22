@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-061517-9862-StrongFiveCycleDoubleCoverOfBridgelessCubicGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "55f033698f3e275984f3b83849d4e5858ff62a81936a4a81c61a0ed423adf5c4",
+      "source": {
+        "revision": "daf01ab2bda11a4a7cdc4424339c757b90044599",
+        "path": "README.md",
+        "sha256": "6cc52c60fec65a7ae1930372e7d9b91e026a151ab38700cfedc0439a1f3a0e84",
+        "authors": [
+          "Arthur Hoffmann-Ostenhof"
+        ],
+        "locator": "Strong 5-cycle double cover conjecture, Conjecture and first paragraph of the discussion",
+        "prior_credit": "Arthur Hoffmann-Ostenhof posted this conjecture in 2010. Robert Šámal clarified in 2011 that the fifth cycle may be empty. The ordinary cycle double cover theorem provides neither the prescribed circuit condition nor a bound of five."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $C$ be a circuit in a finite bridgeless cubic graph $G$. Are there five cycles of $G$ such that each edge belongs to exactly two of them and one of the five contains all of $C$?",
+          "title": "Strong five-cycle double cover conjecture for cubic graphs",
+          "value": "This asks for both a bound on the number of cycles and a choice of one member containing a given circuit."
+        },
+        "zh": {
+          "statement": "设 $C$ 是有限无桥三正则图 $G$ 中的一条回路。能否在 $G$ 中选出五个圈，使每条边恰好属于其中两个圈，并且其中一个圈包含 $C$ 的全部边？",
+          "title": "无桥三正则图的强五圈双覆盖猜想",
+          "value": "问题要求同时控制圈的总数，并让给定回路的全部边落在同一个圈中。"
+        }
+      }
+    }
+  }
 }
