@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "55f033698f3e275984f3b83849d4e5858ff62a81936a4a81c61a0ed423adf5c4",
-      "source": {
-        "revision": "daf01ab2bda11a4a7cdc4424339c757b90044599",
-        "path": "README.md",
-        "sha256": "6cc52c60fec65a7ae1930372e7d9b91e026a151ab38700cfedc0439a1f3a0e84",
-        "authors": [
-          "Arthur Hoffmann-Ostenhof"
-        ],
-        "locator": "Strong 5-cycle double cover conjecture, Conjecture and first paragraph of the discussion",
-        "prior_credit": "Arthur Hoffmann-Ostenhof posted this conjecture in 2010. Robert Šámal clarified in 2011 that the fifth cycle may be empty. The ordinary cycle double cover theorem provides neither the prescribed circuit condition nor a bound of five."
-      },
       "reading": {
         "en": {
           "statement": "Let $C$ be a circuit in a finite bridgeless cubic graph $G$. Are there five cycles of $G$ such that each edge belongs to exactly two of them and one of the five contains all of $C$?",
@@ -35,7 +23,43 @@
           "title": "无桥三正则图的强五圈双覆盖猜想",
           "value": "问题要求同时控制圈的总数，并让给定回路的全部边落在同一个圈中。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Two parallel edges can form a circuit. The graph need not be connected. Cycles may be empty or disconnected. Cover membership counts indices. The designated circuit is nonempty.",
+        "correspondence": {
+          "conclusion": "A single indexed family of five cycles covers each edge twice. Some member contains every edge of the given circuit.",
+          "correspondence": "The bridge test says every partition separating the ends of an edge must be crossed by another edge. The circuit connectivity test uses the same partition criterion restricted to its edge set. The covering count uses the five indices, and the last inclusion applies to a single index.",
+          "definitions": "A cycle uses either zero or two incident edges at each vertex. A nonempty cycle is connected on its support when every vertex partition crossing none of its edges puts its incident vertices on one side.",
+          "hypotheses": "Parallel edges are allowed. A circuit is a nonempty connected 2-regular subgraph. A cycle here is a 2-regular subgraph that may be disconnected. The five cycles are indexed, with empty entries allowed. A bridge is an edge whose deletion separates its endpoints.",
+          "reviewer": "site-review-5IcPOW2RIAPsUBosCQCNysJ08iPMswTyI-FK96zGCm0",
+          "scope": "The standard convention permits padding by empty cycles, as in the 2011 discussion and Oum Section 9.2. Distinctness of the five entries is not required. A loop in a cubic graph would leave a single edge from its vertex to the rest of the graph, making that edge a bridge.",
+          "source_statement": "Let $C$ be a circuit in a finite bridgeless cubic graph $G$. Are there five cycles of $G$ such that each edge belongs to exactly two of them and one of the five contains all of $C$?"
+        },
+        "dependencies": "Finite types, edge subsets, cardinalities of filtered sets and partitions of vertices.",
+        "domains": "Finite undirected loopless cubic multigraphs. Edge labels distinguish parallel edges. Each circuit is given before a cover is chosen.",
+        "evidence": {
+          "audit_sha256": "bf13b4009ee86278669d6b538eefab0d804645cc65568bcc108bf5ea3ce6682c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6339b00123ac36e6f623103255dfa7e37c1aa0089952a1df5f6cba4507bf748"
+        },
+        "nonvacuity": "Two vertices with three parallel edges give a bridgeless cubic graph, and two of the three edges form a circuit.",
+        "preparer": "site-publication-daf01ab2bda11a4a7cdc4424339c757b90044599",
+        "reviewer": "site-review-5IcPOW2RIAPsUBosCQCNysJ08iPMswTyI-FK96zGCm0",
+        "source_sha256": "6cc52c60fec65a7ae1930372e7d9b91e026a151ab38700cfedc0439a1f3a0e84",
+        "target_digest": "55f033698f3e275984f3b83849d4e5858ff62a81936a4a81c61a0ed423adf5c4"
+      },
+      "source": {
+        "authors": [
+          "Arthur Hoffmann-Ostenhof"
+        ],
+        "locator": "Strong 5-cycle double cover conjecture, Conjecture and first paragraph of the discussion",
+        "path": "README.md",
+        "prior_credit": "Arthur Hoffmann-Ostenhof posted this conjecture in 2010. Robert Šámal clarified in 2011 that the fifth cycle may be empty. The ordinary cycle double cover theorem provides neither the prescribed circuit condition nor a bound of five.",
+        "revision": "daf01ab2bda11a4a7cdc4424339c757b90044599",
+        "sha256": "6cc52c60fec65a7ae1930372e7d9b91e026a151ab38700cfedc0439a1f3a0e84"
+      },
+      "state": "ready",
+      "target_digest": "55f033698f3e275984f3b83849d4e5858ff62a81936a4a81c61a0ed423adf5c4"
     }
   }
 }
